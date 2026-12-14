@@ -1,4 +1,4 @@
-name: Build and deploy portfolio # Restored classic portfolio sections, credential archive and expanded project catalog # Rebuilds the source-controlled realistic unicorn crest
+name: Build and deploy portfolio # Rebuild with the restored nine-field projects experience and cinematic intro
 
 on:
   push:

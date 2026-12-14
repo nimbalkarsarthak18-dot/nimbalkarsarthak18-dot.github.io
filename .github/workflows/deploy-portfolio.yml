@@ -44,7 +44,7 @@ jobs:
       - name: Install dependencies and build
         working-directory: portfolio-source
         run: |
-          npm ci
+          npm install
           npm run build
           touch dist/.nojekyll
 

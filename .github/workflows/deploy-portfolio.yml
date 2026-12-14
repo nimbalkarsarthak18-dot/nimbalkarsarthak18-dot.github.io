@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 
-# Rebuilds the public portfolio from portfolio-web main, including the AI Consciousness neural-network intro.
+# Rebuilds the public portfolio from portfolio-web main, including the holographic Identity Scan intro.
 concurrency:
   group: portfolio-pages-deploy
   cancel-in-progress: true

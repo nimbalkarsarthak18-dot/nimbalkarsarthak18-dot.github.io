@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 
-# Rebuilds the public portfolio from portfolio-web main, including the holographic Identity Scan intro.
+# Rebuilds the public portfolio from portfolio-web main, including the Neural Processor startup intro.
 concurrency:
   group: portfolio-pages-deploy
   cancel-in-progress: true

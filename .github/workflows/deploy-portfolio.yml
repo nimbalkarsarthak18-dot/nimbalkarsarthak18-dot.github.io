@@ -1,6 +1,9 @@
 name: Build and publish portfolio
 
 on:
+  push:
+    paths:
+      - '.github/workflows/deploy-portfolio.yml'
   workflow_dispatch:
   repository_dispatch:
     types: [portfolio-source-updated]

@@ -1,0 +1,59 @@
+name: Build and publish portfolio
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [portfolio-source-updated]
+  schedule:
+    - cron: "23 18 * * 0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out GitHub Pages repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out portfolio source
+        uses: actions/checkout@v4
+        with:
+          repository: nimbalkarsarthak18-dot/portfolio-web
+          ref: main
+          path: portfolio-source
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: portfolio-source/package-lock.json
+
+      - name: Install dependencies and build
+        working-directory: portfolio-source
+        run: |
+          npm ci
+          npm run build
+          touch dist/.nojekyll
+
+      - name: Publish built site to Pages branch
+        run: |
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='README.md' portfolio-source/dist/ ./
+          rm -rf portfolio-source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No website changes to publish."
+          else
+            git commit -m "Deploy portfolio source"
+            git push origin HEAD:main
+          fi

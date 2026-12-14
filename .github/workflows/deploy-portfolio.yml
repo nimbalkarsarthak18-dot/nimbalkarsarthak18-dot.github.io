@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 
-# Rebuilds the public portfolio from portfolio-web main, including the twin-unicorn heraldic crest intro.
+# Rebuilds the public portfolio from portfolio-web main, including the cinematic Royal Crest Awakening with podium, red circular loader and twin unicorns.
 concurrency:
   group: portfolio-pages-deploy
   cancel-in-progress: true

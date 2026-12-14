@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 
-# Rebuilds the public portfolio from the latest portfolio-web main branch, including profile link updates, the 3D orbital sculpture, and the cinematic reactor intro.
+# Rebuilds the public portfolio from the latest portfolio-web main branch, including profile link updates, the 3D orbital sculpture, and the Energy Core Awakening cinematic intro.
 concurrency:
   group: portfolio-pages-deploy
   cancel-in-progress: true

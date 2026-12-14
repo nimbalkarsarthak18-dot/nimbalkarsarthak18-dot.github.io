@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 
-# Rebuilds the public portfolio from the latest portfolio-web main branch, including profile link updates and the immersive Three.js scene.
+# Rebuilds the public portfolio from the latest portfolio-web main branch, including profile link updates, the 3D orbital sculpture, and the cinematic reactor intro.
 concurrency:
   group: portfolio-pages-deploy
   cancel-in-progress: true

@@ -8,7 +8,7 @@ on:
   repository_dispatch:
     types: [portfolio-source-updated]
   schedule:
-    - cron: "23 18 * * 0"
+    - cron: "0 * * * *"
 
 permissions:
   contents: write

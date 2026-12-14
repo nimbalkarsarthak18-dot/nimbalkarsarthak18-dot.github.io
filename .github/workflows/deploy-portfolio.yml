@@ -1,33 +1,34 @@
-name: Build and publish portfolio
+name: Build and deploy portfolio
 
 on:
   push:
-    paths:
-      - '.github/workflows/deploy-portfolio.yml'
+    branches:
+      - main
   workflow_dispatch:
   repository_dispatch:
     types: [portfolio-source-updated]
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
-# Rebuilds the public portfolio from portfolio-web main, including the cinematic Royal Crest Awakening with podium, red circular loader and twin unicorns.
 concurrency:
-  group: portfolio-pages-deploy
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
-  build-and-publish:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out GitHub Pages repository
+      - name: Checkout Pages repository (workflow source)
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          path: pages-repo
 
-      - name: Check out portfolio source
+      - name: Checkout portfolio source
         uses: actions/checkout@v4
         with:
           repository: nimbalkarsarthak18-dot/portfolio-web
@@ -41,23 +42,29 @@ jobs:
           cache: npm
           cache-dependency-path: portfolio-source/package-lock.json
 
-      - name: Install dependencies and build
+      - name: Install dependencies
         working-directory: portfolio-source
-        run: |
-          npm install
-          npm run build
-          touch dist/.nojekyll
+        run: npm ci
 
-      - name: Publish built site to Pages branch
-        run: |
-          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='README.md' --exclude='portfolio-source' portfolio-source/dist/ ./
-          rm -rf portfolio-source
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No website changes to publish."
-          else
-            git commit -m "Deploy portfolio source"
-            git push origin HEAD:main
-          fi
+      - name: Build Vite portfolio
+        working-directory: portfolio-source
+        run: npm run build
+
+      - name: Add Pages metadata
+        run: touch portfolio-source/dist/.nojekyll
+
+      - name: Upload built website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: portfolio-source/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

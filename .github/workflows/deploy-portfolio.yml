@@ -50,7 +50,7 @@ jobs:
 
       - name: Publish built site to Pages branch
         run: |
-          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='README.md' portfolio-source/dist/ ./
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='README.md' --exclude='portfolio-source' portfolio-source/dist/ ./
           rm -rf portfolio-source
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

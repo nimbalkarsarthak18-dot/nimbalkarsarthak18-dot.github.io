@@ -44,7 +44,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: portfolio-source
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Build Vite portfolio
         working-directory: portfolio-source

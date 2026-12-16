@@ -1,4 +1,4 @@
-name: Build and deploy portfolio # Rebuild with the restored nine-field projects experience and cinematic intro
+name: Build and deploy portfolio # Rebuild with recording-matched circular profile portrait and nine-field projects experience
 
 on:
   push:
